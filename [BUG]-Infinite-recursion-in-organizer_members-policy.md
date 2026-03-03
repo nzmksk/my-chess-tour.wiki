@@ -44,7 +44,7 @@ policy check
            ...
 ```
 
-## Solution
+# Solution
 Create a function that overrides the RLS policy using `SECURITY DEFINER`.
 ```sql
 CREATE OR REPLACE FUNCTION get_org_role(p_user_id uuid, p_org_id uuid)
