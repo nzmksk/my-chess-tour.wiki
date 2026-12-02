@@ -95,4 +95,18 @@ query {
 - There are still some areas that can be optimized, but this can be considered as a small win
 
 ## Things to Look Out For
-- Location of the servers are hosted
+- Location of the servers are hosted (✅ see below)
+
+## Server Location (✅)
+- The remaining delay came from where the servers were, not from the page itself. Our users are in Malaysia, but:
+  - the database was in **Sydney**
+  - the app ran on Netlify's free plan, whose functions only run in **us-east-2 (Ohio)**
+- So every request crossed the Pacific at least once, and every database query made the Ohio ↔ Sydney round trip again
+- Two moves fixed this:
+  1. Database migrated from Sydney to **Singapore** (#793)
+  2. Deployment moved from Netlify (Ohio) to **Cloudflare Workers (Singapore)** (#795, ADR 0030). Smart Placement runs the Worker next to the database
+- The app server and the database now sit in the same region, close to our users
+
+# Result
+- The main page now loads in **~300 ms**, down from ~10s originally and 3-4s after the first round of fixes
+- This is well inside the ideal 0-2s range
