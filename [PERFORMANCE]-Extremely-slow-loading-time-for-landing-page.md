@@ -109,4 +109,4 @@ query {
 
 # Result
 - The main page now loads in **~300 ms**, down from ~10s originally and 3-4s after the first round of fixes
-- This is well inside the ideal 0-2s range
+- This is well inside the ideal 0-2s range
